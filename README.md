@@ -31,7 +31,8 @@ manifest.json ──▶ ringer.py ──▶ N parallel workers (codex exec, each
 
 ## Quickstart
 
-Ringer runs on macOS and Linux (Windows via WSL) and needs Python 3.12+.
+Ringer runs on macOS and Linux (Windows via WSL), supports Python 3.12+, and is
+continuously tested on both Python 3.12 and 3.14.
 
 1. Install a worker CLI and sign in (Codex is the built-in default engine):
 
@@ -401,7 +402,7 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the phi
 
 ## Requirements
 
-- Python 3.12+ (stdlib only; `psycopg` needed only for the optional Postgres eval backend)
+- Python 3.12+ (stdlib only; CI covers both 3.12 and 3.14; `psycopg` is needed only for the optional Postgres eval backend)
   - **Changed:** the supported floor moved from 3.11 to 3.12. CI has only ever run 3.12, so 3.11 was a promise nothing enforced — the honest fix is to state the version we actually test. Today's code still happens to run on 3.11; that is no longer guaranteed, and 3.11 breakage won't be treated as a bug.
 - At least one agent CLI (Codex works out of the box)
 - Rust toolchain, only if you're building Ringside from source
