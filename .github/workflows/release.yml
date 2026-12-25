@@ -22,7 +22,7 @@ jobs:
             args: ""
     runs-on: ${{ matrix.platform }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Linux dependencies
         if: matrix.platform == 'ubuntu-latest'
@@ -36,14 +36,14 @@ jobs:
           targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin' || '' }}
 
       - name: Build Tauri app
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: hud
           tagName: ${{ github.ref_name }}
           releaseName: ringside ${{ github.ref_name }}
-          assetNamePattern: ringside_[version]_[platform]_[arch][setup][ext]
+          releaseAssetNamePattern: ringside_[version]_[platform]_[arch][setup][ext]
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
